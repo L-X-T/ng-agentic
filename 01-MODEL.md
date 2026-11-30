@@ -47,7 +47,7 @@ you can actually use.
 - **The implementer has to be strong, fast and precise in following instructions.** It produces the
   diff a human reviews, so obedience to the plan and the project rules counts more than brilliance.
 - **A review is worth most when it comes from a model that did not write the code.** An author
-  rarely finds its own blind spots. Part 2 of chapter 6
+  rarely finds its own blind spots. [Part 2 of chapter 6](06-PROMPT-AND-REVIEW.md#part-2--reviewing)
   turns that into a practice, and the [`review-council`](.agents/skills/review-council/SKILL.md)
   skill into a procedure.
 

@@ -143,7 +143,7 @@
         <h1>Build your <span class="grad">Verification layer</span></h1>
         <p class="lede">
           An agent is only as good as the signals it can check its work against. Add the fast layers to your Lab 00
-          project (or a fresh Angular 22 fallback) – Prettier, ESLint, Husky and lint-staged – then map all seven
+          project (or a fresh Angular 22 fallback) – Prettier, ESLint, Husky and lint-staged – then map all eight
           layers of your own project and see which one stops what.
         </p>
         <div class="meta-row">
@@ -160,7 +160,7 @@
       <p>
         This is <strong>Lab 04</strong>. Without verification the agent guesses whether its change works – and you
         find out in review. With verification it corrects itself before a human sees the diff. Read
-        <a href="../04-VERIFICATION-LAYER.md"><code>04-VERIFICATION-LAYER.md</code></a> for the seven layers. Each
+        <a href="../04-VERIFICATION-LAYER.md"><code>04-VERIFICATION-LAYER.md</code></a> for the eight layers. Each
         step has a Goal, a task, a collapsible Solution and a Checkpoint – try first, then peek. You cloned this
         repository in Lab 00; when a solution says "copy the full file from this repo", grab it from your local clone.
       </p>
@@ -190,7 +190,7 @@
       <ul>
         <li>Enforce formatting and linting automatically with Prettier, ESLint, Husky and lint-staged.</li>
         <li>Encode a project convention as a lint rule instead of repeating it in prompts.</li>
-        <li><strong>Map the seven verification layers</strong> of your own project: what exists, where it runs, how
+        <li><strong>Map the eight verification layers</strong> of your own project: what exists, where it runs, how
           long it takes to answer.</li>
         <li>Show which layer stops a defect – and that no later layer had to.</li>
       </ul>
@@ -210,7 +210,7 @@
           <li><a href="#s2">Clean up the initial commit &amp; format with Prettier</a></li>
           <li><a href="#s3">Husky + ESLint + lint-staged (pre-commit hook)</a></li>
           <li><a href="#s4">Extend the ESLint configuration</a></li>
-          <li><a href="#s5">Map your seven layers</a></li>
+          <li><a href="#s5">Map your eight layers</a></li>
         </ol>
         <p style="margin:10px 0 0"><a href="#done">Definition of Done</a> · <a href="#next">Next lab</a></p>
       </nav>
@@ -363,13 +363,13 @@ pnpm add -D lint-staged</code></pre>
       </section>
 
       <section class="step" id="s5">
-        <h3><span class="num">5</span> Map your seven layers</h3>
+        <h3><span class="num">5</span> Map your eight layers</h3>
         <p class="goal"><b>Goal:</b> know which layer stops what in your project, where it runs, and which layer is
           missing.</p>
 
-        <p><img src="../scripts/verification-layer/verification-layer-layers.png" alt="Seven verification layers from standards and style guide to review, each with what it stops and where it runs" style="max-width:100%;border-radius:10px" /></p>
-        <p>The figure is an example from an Angular component library (Cypress, Stylelint, merge requests). Your
-          project has its own tools in the same seven places.</p>
+        <p><img src="../scripts/verification-layer/verification-layer-layers.png" alt="Eight verification layers from standards and style guide to the review council and human review, each with what it stops and where it runs" style="max-width:100%;border-radius:10px" /></p>
+        <p>The figure is an example from a typical TypeScript project (Stylelint, Playwright or Cypress, pull
+          requests). Your project has its own tools in the same eight places.</p>
 
         <div class="task">
           <h4>Your task</h4>
@@ -393,7 +393,8 @@ pnpm add -D lint-staged</code></pre>
           <tr><td>Build</td><td>Types and templates that do not fit</td><td></td><td></td><td></td></tr>
           <tr><td>Unit tests</td><td>Wrong results in pure logic</td><td></td><td></td><td></td></tr>
           <tr><td>E2E tests</td><td>Wrong behavior in a real browser</td><td></td><td></td><td></td></tr>
-          <tr><td>Review</td><td>What no tool can judge</td><td></td><td></td><td></td></tr>
+          <tr><td>Review council</td><td>Defects and scope drift the tools miss</td><td></td><td></td><td></td></tr>
+          <tr><td>Human review</td><td>What only people can judge</td><td></td><td></td><td></td></tr>
         </table>
 
         <details class="solution">
@@ -407,10 +408,11 @@ pnpm add -D lint-staged</code></pre>
               <tr><td>Build</td><td><code>pnpm build</code></td><td>contract</td></tr>
               <tr><td>Unit tests</td><td><code>pnpm test --watch=false</code> (Vitest)</td><td>contract</td></tr>
               <tr><td>E2E tests</td><td>Playwright, from the <code>demo</code> checkpoint on – run explicitly against the app you started</td><td>when a task needs browser evidence</td></tr>
-              <tr><td>Review</td><td>you – see Lab 06b</td><td>before every commit</td></tr>
+              <tr><td>Review council</td><td>the <code>review-council</code> skill – Claude Fable 5.2, Gemini 4 Neon and GPT-6.2 Sol</td><td>before the first push</td></tr>
+              <tr><td>Human review</td><td>you – see <a href="06b-reviewing.html">Lab 06b</a></td><td>before every commit</td></tr>
             </table>
             <p>Which written rule has a tool behind it and which relies on review alone – the second figure shows that
-              for the same example library:</p>
+              for the same example project:</p>
             <p><img src="../scripts/verification-layer/verification-layer-rule-to-check.png" alt="From written rule to check: coding standards and twelve style guide documents mapped to the tools that enforce them, four relying on review alone" style="max-width:100%;border-radius:10px" /></p>
           </div>
         </details>
@@ -434,7 +436,7 @@ pnpm add -D lint-staged</code></pre>
           <li>✅ <code>pnpm format</code> and <code>pnpm lint</code> both run clean (warnings OK, no errors).</li>
           <li>✅ Committing a messy staged file auto-fixes &amp; reformats it via Husky + lint-staged.</li>
           <li>✅ The contract ran on your final files and its output is saved with the revision.</li>
-          <li>✅ Your seven-layer table names what exists, where it runs, and the first missing layer.</li>
+          <li>✅ Your eight-layer table names what exists, where it runs, and the first missing layer.</li>
         </ul>
 
         <div class="task" style="margin-top:8px">

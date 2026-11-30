@@ -21,6 +21,7 @@ the last three put it into practice.
 | 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md)               | [03](labs/03-orchestrator-app.html)                            |
 | 4   | [Verification layer](04-VERIFICATION-LAYER.md)           | [04](labs/04-verification-layer.html)                          |
 | 5   | [Instructions and skills](05-INSTRUCTIONS-AND-SKILLS.md) | [05a](labs/05a-instructions.html), [05b](labs/05b-skills.html) |
+| 6   | [Prompt and review](06-PROMPT-AND-REVIEW.md)             | [06a](labs/06a-prompting.html), [06b](labs/06b-reviewing.html) |
 
 [WORKSHOP.md](WORKSHOP.md) explains the chapter checkpoints and delivery record;
 [VERIFICATION.md](VERIFICATION.md) defines the checks used throughout.
@@ -256,6 +257,36 @@ origins and local adaptations recorded.
 See [`05-INSTRUCTIONS-AND-SKILLS.md`](05-INSTRUCTIONS-AND-SKILLS.md#skills) for the full directory – every skill with a one-line description,
 grouped into custom and third-party.
 
+## Prompt and Review
+
+### Prompting & Context
+
+Skills give the agent repeatable processes; the prompt decides which process runs and against
+what understanding. [`06-PROMPT-AND-REVIEW.md`](06-PROMPT-AND-REVIEW.md#part-1--prompting--context) covers the anatomy of a good prompt –
+observation, goal, constraints, scope, check – and the three levels used throughout this
+workshop: the **simple prompt**, the **interactive prompt** where the agent asks you clarifying
+questions one at a time, and the **intense session** driven by the
+[`grill-me`](.agents/skills/grill-me/SKILL.md),
+[`grill-with-style`](.agents/skills/grill-with-style/SKILL.md), or
+[`brainstorming`](.agents/skills/brainstorming/SKILL.md) skills. It also covers managing the
+session itself – treating the context window as a budget, preferring one task per session, and
+carrying work across sessions with the [`handover`](.agents/skills/handover/SKILL.md) skill.
+
+Practice up to three levels on your own project in
+[Lab 06a – Prompting & Context](labs/06a-prompting.html).
+
+### Reviewing
+
+The prompt opens the loop; review closes it. The agent can prepare the diff and explain the
+tradeoffs, but the human owns the final judgment – and, in this workshop's default flow, the
+commit. [`06-PROMPT-AND-REVIEW.md`](06-PROMPT-AND-REVIEW.md#part-2--reviewing)
+covers the practice: let the feedback loops go first, pick an explicit review scope, run the two
+passes (correctness against requirements, then style-guide conformance), dispatch an independent
+reviewer with the [`code-review`](.agents/skills/code-review/SKILL.md) skill, and act on findings
+by severity – verifying each one before touching the code.
+
+Review a real diff end-to-end in [Lab 06b – Reviewing](labs/06b-reviewing.html).
+
 ## Hands-on Labs
 
 The workshop labs are designed to be applied to your own Angular workspace, not just this
@@ -276,3 +307,7 @@ day so the sessions start with a working toolchain:
   `CODING_STANDARDS.md` and `AGENTS.md` for your project, and validate that an agent follows them.
 - [Lab 05b – Agent Skills](labs/05b-skills.html): use one or two skills on your own project, then
   create a custom skill for a repeatable process.
+- [Lab 06a – Prompting & Context](labs/06a-prompting.html): run the same task as a simple prompt,
+  an interactive prompt, and a grilling session, and learn when each level pays off.
+- [Lab 06b – Reviewing](labs/06b-reviewing.html): gate a real diff through the feedback loops, run
+  an independent agent review, and act on the findings by severity.
