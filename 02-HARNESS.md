@@ -45,7 +45,7 @@ The guide names three favorites, as of November 2026:
 
 OpenCode and Pi are open source. The bench figures compare cost only, with one model; the quality of
 those runs was not reviewed. The GPT models run in Codex on the ChatGPT subscription, Gemini runs in
-Antigravity, and an orchestrator app drives all of them from one place.
+Antigravity, and an [orchestrator app](03-ORCHESTRATOR-APP.md) drives all of them from one place.
 
 Pick by what you pay for and what your team already uses. The rest of the workshop does not depend on
 the choice: the instructions, the skills and the checks live in the repository, not in the harness.

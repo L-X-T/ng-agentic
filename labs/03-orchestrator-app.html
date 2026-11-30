@@ -1,0 +1,334 @@
+<!-- eslint-disable -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab – Orchestrator App</title>
+    <style>
+      :root {
+        --bg: #0e1220;
+        --bg-soft: #161c2f;
+        --card: #1b2238;
+        --card-2: #212a45;
+        --ink: #e8ecf6;
+        --ink-dim: #a7b0c7;
+        --ink-faint: #7d87a3;
+        --accent: #dd0031; /* Angular red */
+        --accent-2: #6f5cff;
+        --ok: #2ecc8f;
+        --warn: #ffce54;
+        --line: #2b3454;
+        --code-bg: #0b0f1c;
+        --radius: 14px;
+        --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: radial-gradient(1200px 600px at 80% -10%, #25305220, transparent),
+          radial-gradient(900px 500px at -10% 10%, #dd003118, transparent), var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      a { color: #8ea2ff; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 120px; }
+
+      /* Header */
+      header.hero {
+        padding: 56px 0 26px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 28px;
+      }
+      .kicker {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.12; margin: 0 0 14px; }
+      h1 .grad {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .lede { font-size: 18px; color: var(--ink-dim); max-width: 70ch; }
+      .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .chip {
+        font-size: 12.5px; padding: 5px 11px; border: 1px solid var(--line);
+        border-radius: 999px; color: var(--ink-dim); background: var(--bg-soft);
+      }
+      .chip b { color: var(--ink); font-weight: 600; }
+
+      /* Layout helpers */
+      h2 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin: 44px 0 14px; }
+      section.step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 22px; margin: 18px 0; scroll-margin-top: 20px; }
+      section.step > h3 { display: flex; align-items: center; gap: 14px; margin: 0 0 6px; font-size: 22px; }
+      .num {
+        flex: none; width: 38px; height: 38px; border-radius: 11px;
+        display: grid; place-items: center; font-weight: 800; font-size: 16px;
+        background: linear-gradient(140deg, var(--accent), var(--accent-2)); color: #fff;
+        box-shadow: 0 6px 16px -8px var(--accent);
+      }
+      .step .goal { color: var(--ink-dim); margin: 0 0 18px; }
+      .step .goal b { color: var(--ink); }
+
+      p { margin: 12px 0; }
+      ul, ol { padding-left: 22px; }
+      li { margin: 6px 0; }
+      code { font-family: var(--mono); font-size: 0.9em; background: #ffffff12; padding: 1px 6px; border-radius: 6px; }
+      pre {
+        position: relative; background: var(--code-bg); border: 1px solid var(--line);
+        border-radius: 10px; padding: 16px 16px; overflow-x: auto; margin: 14px 0;
+      }
+      pre code { background: none; padding: 0; font-size: 13px; line-height: 1.55; color: #dfe6ff; }
+      .lang { position: absolute; top: 8px; right: 12px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+
+      .callout { border-radius: 10px; padding: 12px 16px; margin: 16px 0; border: 1px solid var(--line); background: var(--bg-soft); }
+      .callout .tag { font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .callout.why { border-left: 4px solid var(--accent-2); }
+      .callout.why .tag { color: #b3a9ff; }
+      .callout.warn { border-left: 4px solid var(--warn); }
+      .callout.warn .tag { color: var(--warn); }
+      .callout.tip { border-left: 4px solid var(--ok); }
+      .callout.tip .tag { color: var(--ok); }
+
+      .task { border: 1px dashed var(--accent-2); background: #6f5cff10; border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+      .task h4 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #b3a9ff; }
+
+      details.solution { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); overflow: hidden; }
+      details.solution > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--ink); list-style: none; user-select: none; }
+      details.solution > summary::-webkit-details-marker { display: none; }
+      details.solution > summary::before { content: "▸ "; color: var(--accent); }
+      details.solution[open] > summary::before { content: "▾ "; }
+      details.solution .body { padding: 0 16px 8px; border-top: 1px solid var(--line); }
+
+      .checkpoint { display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+      .checkpoint .ico { color: var(--ok); font-weight: 800; }
+      .checkpoint .ico::before { content: "✓"; }
+      .checkpoint p { margin: 0; color: var(--ink-dim); }
+      .checkpoint b { color: var(--ink); }
+
+      /* TOC */
+      nav.toc { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+      nav.toc ol { margin: 6px 0 0; padding-left: 20px; }
+      nav.toc a { text-decoration: none; color: var(--ink-dim); }
+      nav.toc a:hover { color: var(--ink); }
+
+      table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+      th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+      th { background: var(--bg-soft); color: var(--ink); font-weight: 600; }
+      td code { white-space: nowrap; }
+
+      .tree { font-family: var(--mono); font-size: 12.5px; color: var(--ink-dim); white-space: pre; line-height: 1.5; }
+      .tree b { color: var(--ink); font-weight: 600; }
+      .tree .c { color: var(--ink-faint); }
+
+      footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 13.5px; }
+
+      .totop { position: fixed; bottom: 22px; right: 22px; background: var(--card-2); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 9px 14px; text-decoration: none; font-size: 13px; opacity: 0.85; }
+      .totop:hover { opacity: 1; }
+      hr.soft { border: none; border-top: 1px solid var(--line); margin: 8px 0 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero" id="top">
+        <span class="kicker">Hands-on Lab · Agentic Engineering</span>
+        <h1>The <span class="grad">Orchestrator app</span>: threads and worktrees</h1>
+        <p class="lede">
+          Running several agents is easy; knowing which one needs you is the hard part. Give one thread its own Git
+          worktree, run a second thread next to it, and keep track of both with four states.
+        </p>
+        <div class="meta-row">
+          <span class="chip"><b>Chapter</b> 3 – Orchestrator app</span>
+          <span class="chip"><b>Est. time</b> 20 min</span>
+          <span class="chip"><b>Level</b> intermediate</span>
+        </div>
+      </header>
+
+      <h2>About this lab</h2>
+      <p>
+        This is <strong>Lab 03</strong>. Once an agent works reliably, you are the bottleneck. An orchestrator app –
+        also called an Agentic Development Environment – treats every thread like a mail or a to-do: it is waiting for
+        you, snoozed, or done. Read <a href="../03-ORCHESTRATOR-APP.md"><code>03-ORCHESTRATOR-APP.md</code></a> first.
+        The lab works with an orchestrator app such as T3 Code and equally by hand with two terminals: the app
+        automates what you do here, it does not change it.
+      </p>
+
+      <h2>Learning objectives</h2>
+      <ul>
+        <li>Give an agent thread its <strong>own Git worktree</strong>, so it cannot disturb your checkout.</li>
+        <li>Run two threads in parallel and track each as <em>running</em>, <em>waiting for you</em>, <em>snoozed</em> or <em>done</em>.</li>
+        <li>Remove a finished worktree without losing work.</li>
+      </ul>
+
+      <h2>Prerequisites</h2>
+      <ul>
+        <li>Finished <a href="00-getting-started.html">Lab 00</a>–<a href="02-harness.html">Lab 02</a> – one agent
+          works in the clone, with a recorded model and a tested permission.</li>
+        <li>A clean working tree in the clone (<code>git status --short</code> prints nothing).</li>
+      </ul>
+
+      <h2>Steps</h2>
+      <nav class="toc">
+        <ol>
+          <li><a href="#s1">One thread, one worktree</a></li>
+          <li><a href="#s2">Two threads, four states</a></li>
+          <li><a href="#s3">Close the thread, remove the worktree</a></li>
+        </ol>
+        <p style="margin:10px 0 0"><a href="#done">Definition of Done</a> · <a href="#s-bonus">Bonus lab</a></p>
+      </nav>
+
+      <section class="step" id="s1">
+        <h3><span class="num">1</span> One thread, one worktree</h3>
+        <p class="goal"><b>Goal:</b> an agent works on a branch of its own, in a folder of its own, while your
+          checkout stays exactly as it is.</p>
+
+        <div class="task">
+          <h4>Your task</h4>
+          <ol>
+            <li>Create a worktree next to the repository for a throwaway topic – or start a new thread with a worktree
+              in your orchestrator app, which does the same.</li>
+            <li>Install its dependencies; a worktree has its own <code>node_modules</code>.</li>
+            <li>Start your agent <strong>inside the worktree</strong> and ask it to add a file
+              <code>NOTES.md</code> with three bullets on the providers in <code>src/app/app.config.ts</code>. Nothing
+              else.</li>
+          </ol>
+        </div>
+
+        <details class="solution">
+          <summary>Show solution – by hand</summary>
+          <div class="body">
+            <pre><span class="lang">shell</span><code>git worktree add ../ng-agentic-worktree-notes -b lab03-notes
+cd ../ng-agentic-worktree-notes
+pnpm install --frozen-lockfile
+git worktree list   # two entries: the checkout and the worktree</code></pre>
+            <p>The rules behind it are in <code>CODING_STANDARDS.md</code>, section "Tooling": a worktree instead of a
+              second clone, its own <code>node_modules</code>, never a symlink to the main one.</p>
+          </div>
+        </details>
+
+        <div class="checkpoint"><span class="ico"></span>
+          <p><b>Checkpoint:</b> <code>git worktree list</code> shows two entries, and <code>git status --short</code>
+            in your main checkout still prints nothing.</p>
+        </div>
+      </section>
+
+      <section class="step" id="s2">
+        <h3><span class="num">2</span> Two threads, four states</h3>
+        <p class="goal"><b>Goal:</b> feel the real bottleneck – not the agents, but your attention.</p>
+
+        <div class="task">
+          <h4>Your task</h4>
+          <ol>
+            <li>While the first thread works, start a second one in your main checkout with a read-only task:
+              <em>"List the scripts in <code>package.json</code> and say which of them change files. Report only."</em></li>
+            <li>Keep a four-column list – in your orchestrator app, or on paper:
+              <strong>running</strong>, <strong>waiting for you</strong>, <strong>snoozed</strong>,
+              <strong>done</strong>. Move each thread as its state changes; <em>snoozed</em> stays empty unless a
+              thread is blocked on something outside, e.g. a CI run.</li>
+            <li>Note how long a thread sat in <em>waiting for you</em> before you noticed.</li>
+          </ol>
+        </div>
+
+        <div class="callout why"><span class="tag">Why</span>
+          <p>Two threads are still easy to hold in your head. Ten are not – and an agent that waits for an answer you
+            did not see costs more than a slow one. That is the job of the orchestrator app.</p>
+        </div>
+
+        <div class="checkpoint"><span class="ico"></span>
+          <p><b>Checkpoint:</b> both threads ended in <em>done</em>, and you can say which one waited for you and why.</p>
+        </div>
+      </section>
+
+      <section class="step" id="s3">
+        <h3><span class="num">3</span> Close the thread, remove the worktree</h3>
+        <p class="goal"><b>Goal:</b> a finished thread leaves nothing behind – after you looked at what it did.</p>
+
+        <div class="task">
+          <h4>Your task</h4>
+          <ol>
+            <li>Go back to your main checkout. Read the note, then review the worktree's status: one new file, nothing
+              else.</li>
+            <li>This topic was a throwaway, so remove the worktree and its branch. Real work comes back through
+              review and one integration at a time – that is part of
+              Lab 07a and of chapter 7,
+              Parallelizing with Git worktrees.</li>
+          </ol>
+        </div>
+
+        <details class="solution">
+          <summary>Show solution – by hand</summary>
+          <div class="body">
+            <pre><span class="lang">shell</span><code>cd ../ng-agentic                                     # back to the main checkout – your clone's folder
+cat ../ng-agentic-worktree-notes/NOTES.md            # read the note before you discard it
+git -C ../ng-agentic-worktree-notes status --short   # only NOTES.md
+git worktree remove --force ../ng-agentic-worktree-notes
+git branch -D lab03-notes
+git worktree list   # one entry again</code></pre>
+            <p><code>--force</code> and <code>-D</code> discard the uncommitted note and the branch. That is right
+              for this throwaway and wrong for real work.</p>
+          </div>
+        </details>
+
+        <div class="checkpoint"><span class="ico"></span>
+          <p><b>Checkpoint:</b> <code>git worktree list</code> shows one entry and the lab branch is gone.</p>
+        </div>
+      </section>
+
+      <h2 id="done">Definition of Done</h2>
+      <section class="step">
+        <h3 style="font-size:18px">You're finished when…</h3>
+        <ul>
+          <li>✅ An agent changed files in a worktree while your main checkout stayed clean.</li>
+          <li>✅ Two threads ran side by side and you tracked each with the four states, from running to done.</li>
+          <li>✅ The worktree and its branch are removed after you looked at the diff.</li>
+        </ul>
+      </section>
+
+      <h2 id="bonus">Bonus lab</h2>
+      <section class="step" id="s-bonus">
+        <h3><span class="num">★</span> Recommended apps for a smoother workshop</h3>
+        <p class="goal"><b>Goal:</b> install a few optional tools that remove friction from the agentic loop.</p>
+
+        <ul>
+          <li><b>Wispr Flow</b> (voice dictation) – far faster than typing for long prompts and review notes.
+            <a href="https://wisprflow.ai/r?ALEXANDER14084" target="_blank" rel="noopener noreferrer">wisprflow.ai/r?ALEXANDER14084</a> (one free month via this link).</li>
+          <li><b>A Git GUI</b> (Fork, Tower, GitKraken, Sourcetree) – review the agent's diff before you accept it.
+            <a href="https://git-scm.com/tools/guis" target="_blank" rel="noopener noreferrer">git-scm.com/tools/guis</a></li>
+          <li><b>A screenshot tool</b> – paste an error, component or Figma frame straight into your agent.
+            <a href="https://shottr.cc" target="_blank" rel="noopener noreferrer">shottr.cc</a> (Mac)
+            · <a href="https://getsharex.com" target="_blank" rel="noopener noreferrer">getsharex.com</a> (Win)</li>
+        </ul>
+
+        <div class="task">
+          <h4>Your task</h4>
+          <ol>
+            <li>Install a <strong>Git GUI</strong> and open the clone in it. There is nothing to commit yet – commit
+              after every lab from Lab 04 on.</li>
+            <li>Install a <strong>screenshot tool</strong> and try pasting a screenshot into your agent.</li>
+            <li>Optional: install <strong>Wispr Flow</strong> and dictate your next prompt.</li>
+          </ol>
+        </div>
+
+        <div class="checkpoint"><span class="ico"></span>
+          <p><b>Checkpoint:</b> your Git GUI shows the clone with a clean working tree, and you can paste a screenshot
+            into your agent for visual context.</p>
+        </div>
+      </section>
+
+
+      <footer>
+        <p>Built from the <code>ng-agentic</code> workspace conventions. Review every agent-generated change before
+          committing. Angular is © Google LLC.</p>
+      </footer>
+    </div>
+    <a href="#top" class="totop">↑ Top</a>
+  </body>
+</html>

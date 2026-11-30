@@ -14,10 +14,11 @@ Start with [Lab 00](labs/00-getting-started.html), then follow the eight chapter
 build the stack, in the order of the [Guide to Agentic Engineering](https://agentic-software.io/agentic);
 the last three put it into practice.
 
-| #   | Chapter                  | Labs                       |
-| --- | ------------------------ | -------------------------- |
-| 1   | [Model](01-MODEL.md)     | [01](labs/01-model.html)   |
-| 2   | [Harness](02-HARNESS.md) | [02](labs/02-harness.html) |
+| #   | Chapter                                    | Labs                                |
+| --- | ------------------------------------------ | ----------------------------------- |
+| 1   | [Model](01-MODEL.md)                       | [01](labs/01-model.html)            |
+| 2   | [Harness](02-HARNESS.md)                   | [02](labs/02-harness.html)          |
+| 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md) | [03](labs/03-orchestrator-app.html) |
 
 [WORKSHOP.md](WORKSHOP.md) explains the chapter checkpoints and delivery record;
 [VERIFICATION.md](VERIFICATION.md) defines the checks used throughout.
@@ -248,3 +249,5 @@ day so the sessions start with a working toolchain:
   compare two configurations on one task.
 - [Lab 02 – Harness](labs/02-harness.html): find out what your harness loaded, make one Angular MCP
   call, and test a secret-deny rule with a harmless fixture.
+- [Lab 03 – Orchestrator App](labs/03-orchestrator-app.html): give a thread its own worktree, run two
+  threads side by side, and track which one needs you.
