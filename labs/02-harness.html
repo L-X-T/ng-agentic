@@ -1,0 +1,345 @@
+<!-- eslint-disable -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab – Harness</title>
+    <style>
+      :root {
+        --bg: #0e1220;
+        --bg-soft: #161c2f;
+        --card: #1b2238;
+        --card-2: #212a45;
+        --ink: #e8ecf6;
+        --ink-dim: #a7b0c7;
+        --ink-faint: #7d87a3;
+        --accent: #dd0031; /* Angular red */
+        --accent-2: #6f5cff;
+        --ok: #2ecc8f;
+        --warn: #ffce54;
+        --line: #2b3454;
+        --code-bg: #0b0f1c;
+        --radius: 14px;
+        --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: radial-gradient(1200px 600px at 80% -10%, #25305220, transparent),
+          radial-gradient(900px 500px at -10% 10%, #dd003118, transparent), var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      a { color: #8ea2ff; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 120px; }
+
+      /* Header */
+      header.hero {
+        padding: 56px 0 26px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 28px;
+      }
+      .kicker {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.12; margin: 0 0 14px; }
+      h1 .grad {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .lede { font-size: 18px; color: var(--ink-dim); max-width: 70ch; }
+      .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .chip {
+        font-size: 12.5px; padding: 5px 11px; border: 1px solid var(--line);
+        border-radius: 999px; color: var(--ink-dim); background: var(--bg-soft);
+      }
+      .chip b { color: var(--ink); font-weight: 600; }
+
+      /* Layout helpers */
+      h2 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin: 44px 0 14px; }
+      section.step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 22px; margin: 18px 0; scroll-margin-top: 20px; }
+      section.step > h3 { display: flex; align-items: center; gap: 14px; margin: 0 0 6px; font-size: 22px; }
+      .num {
+        flex: none; width: 38px; height: 38px; border-radius: 11px;
+        display: grid; place-items: center; font-weight: 800; font-size: 16px;
+        background: linear-gradient(140deg, var(--accent), var(--accent-2)); color: #fff;
+        box-shadow: 0 6px 16px -8px var(--accent);
+      }
+      .step .goal { color: var(--ink-dim); margin: 0 0 18px; }
+      .step .goal b { color: var(--ink); }
+
+      p { margin: 12px 0; }
+      ul, ol { padding-left: 22px; }
+      li { margin: 6px 0; }
+      code { font-family: var(--mono); font-size: 0.9em; background: #ffffff12; padding: 1px 6px; border-radius: 6px; }
+      pre {
+        position: relative; background: var(--code-bg); border: 1px solid var(--line);
+        border-radius: 10px; padding: 16px 16px; overflow-x: auto; margin: 14px 0;
+      }
+      pre code { background: none; padding: 0; font-size: 13px; line-height: 1.55; color: #dfe6ff; }
+      .lang { position: absolute; top: 8px; right: 12px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+
+      .callout { border-radius: 10px; padding: 12px 16px; margin: 16px 0; border: 1px solid var(--line); background: var(--bg-soft); }
+      .callout .tag { font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .callout.why { border-left: 4px solid var(--accent-2); }
+      .callout.why .tag { color: #b3a9ff; }
+      .callout.warn { border-left: 4px solid var(--warn); }
+      .callout.warn .tag { color: var(--warn); }
+      .callout.tip { border-left: 4px solid var(--ok); }
+      .callout.tip .tag { color: var(--ok); }
+
+      .task { border: 1px dashed var(--accent-2); background: #6f5cff10; border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+      .task h4 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #b3a9ff; }
+
+      details.solution { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); overflow: hidden; }
+      details.solution > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--ink); list-style: none; user-select: none; }
+      details.solution > summary::-webkit-details-marker { display: none; }
+      details.solution > summary::before { content: "▸ "; color: var(--accent); }
+      details.solution[open] > summary::before { content: "▾ "; }
+      details.solution .body { padding: 0 16px 8px; border-top: 1px solid var(--line); }
+
+      .checkpoint { display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+      .checkpoint .ico { color: var(--ok); font-weight: 800; }
+      .checkpoint .ico::before { content: "✓"; }
+      .checkpoint p { margin: 0; color: var(--ink-dim); }
+      .checkpoint b { color: var(--ink); }
+
+      /* TOC */
+      nav.toc { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+      nav.toc ol { margin: 6px 0 0; padding-left: 20px; }
+      nav.toc a { text-decoration: none; color: var(--ink-dim); }
+      nav.toc a:hover { color: var(--ink); }
+
+      table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+      th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+      th { background: var(--bg-soft); color: var(--ink); font-weight: 600; }
+      td code { white-space: nowrap; }
+
+      .tree { font-family: var(--mono); font-size: 12.5px; color: var(--ink-dim); white-space: pre; line-height: 1.5; }
+      .tree b { color: var(--ink); font-weight: 600; }
+      .tree .c { color: var(--ink-faint); }
+
+      footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 13.5px; }
+
+      .totop { position: fixed; bottom: 22px; right: 22px; background: var(--card-2); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 9px 14px; text-decoration: none; font-size: 13px; opacity: 0.85; }
+      .totop:hover { opacity: 1; }
+      hr.soft { border: none; border-top: 1px solid var(--line); margin: 8px 0 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero" id="top">
+        <span class="kicker">Hands-on Lab · Agentic Engineering</span>
+        <h1>The <span class="grad">Harness</span>: tools, permissions and context</h1>
+        <p class="lede">
+          Agent = Model + Harness. Find out what your harness loaded, give it one real tool through the Model Context
+          Protocol, and test what it keeps away from the model – with a harmless fixture, never a real secret.
+        </p>
+        <div class="meta-row">
+          <span class="chip"><b>Chapter</b> 2 – Harness</span>
+          <span class="chip"><b>Est. time</b> 20–25 min</span>
+          <span class="chip"><b>Level</b> intermediate</span>
+        </div>
+      </header>
+
+      <h2>About this lab</h2>
+      <p>
+        This is <strong>Lab 02</strong>. A coding agent is a language model in a loop: the model proposes an action,
+        the harness runs the tool and hands back the result, and the model decides the next step. The harness also
+        decides which tools, permissions and context the model gets – read
+        <a href="../02-HARNESS.md"><code>02-HARNESS.md</code></a> first. Each step has a Goal, a task, a collapsible
+        Solution where one helps, and a Checkpoint. When a solution says "copy the full file from this repo", grab it
+        from your local clone.
+      </p>
+
+      <section class="step" id="required-path">
+        <h3>Required path and optional extensions</h3>
+        <p>Use one agent and connect the Angular MCP only. Additional agents, Spartan and Chrome automation are
+          optional – mirror a configuration only for a harness you actually use. Finish by showing a loaded
+          instruction path, one successful tool call and a tested permission. See
+          <a href="../WORKSHOP.md">the delivery record</a> for the evidence to save.</p>
+      </section>
+
+      <section class="step" id="harness-map">
+        <h3>What controls what?</h3>
+        <table>
+          <tr><th>Part</th><th>Responsibility</th><th>Evidence</th></tr>
+          <tr><td>Model</td><td>Reasons and proposes actions</td><td>Selected model/version</td></tr>
+          <tr><td>Harness</td><td>Loads context and executes permitted tools</td><td>Settings and transcript</td></tr>
+          <tr><td>Project instructions</td><td>Persistent repository conventions</td><td>Loaded AGENTS.md path</td></tr>
+          <tr><td>Skill</td><td>Task-specific process, loaded when selected</td><td>Selected SKILL.md path</td></tr>
+          <tr><td>Tool or script</td><td>Performs a concrete operation</td><td>Arguments, output, exit status</td></tr>
+          <tr><td>Verification and human review</td><td>Check behavior and accept the result</td><td>Tests, observations, reviewed diff</td></tr>
+        </table>
+        <p>Instruction precedence and discovery differ by harness. Inspect the files actually loaded.
+          A written rule guides behavior; a permission setting controls an operation; neither is proof
+          that the requested feature works.</p>
+      </section>
+
+      <h2>Learning objectives</h2>
+      <ul>
+        <li>Name the instruction files, tools and permission mode your harness actually loaded.</li>
+        <li>Make one successful Angular MCP call; add other servers only when a task needs them.</li>
+        <li>Reduce accidental secret reads and <strong>test</strong> the rule instead of trusting it.</li>
+      </ul>
+
+      <h2>Prerequisites</h2>
+      <ul>
+        <li>Finished <a href="00-getting-started.html">Lab 00</a> and <a href="01-model.html">Lab 01</a> – the clone
+          runs and your session's model is recorded.</li>
+        <li>At least one AI coding agent installed and signed in (e.g. Claude Code or Codex).</li>
+      </ul>
+
+      <h2>Steps</h2>
+      <nav class="toc">
+        <ol>
+          <li><a href="#s1">See what your harness loaded</a></li>
+          <li><a href="#s2">Register MCP servers</a></li>
+          <li><a href="#s3">Keep secrets away from the model</a></li>
+        </ol>
+        <p style="margin:10px 0 0"><a href="#done">Definition of Done</a></p>
+      </nav>
+
+      <section class="step" id="s1">
+        <h3><span class="num">1</span> See what your harness loaded</h3>
+        <p class="goal"><b>Goal:</b> replace "the agent knows our rules" with a list of what it was actually given.</p>
+
+        <div class="task">
+          <h4>Your task</h4>
+          <ol>
+            <li>Open the workshop clone in your harness and start a fresh session.</li>
+            <li>Ask: <em>"Which instruction files were loaded for this session, and which tools and MCP servers can
+              you call? Report only, change nothing."</em></li>
+            <li>Check the answer against the harness itself – its context or memory view, its settings, its
+              transcript. Record the loaded instruction path and the permission mode.</li>
+            <li>Name one operation your harness would ask you about before running it.</li>
+          </ol>
+        </div>
+
+        <div class="callout why"><span class="tag">Why</span>
+          <p>Instruction discovery and precedence differ by harness. A rule in a file the harness never loaded is not
+            a rule. Lab 05a writes the instruction files; this step makes sure you
+            can tell whether they arrive.</p>
+        </div>
+
+        <div class="checkpoint"><span class="ico"></span>
+          <p><b>Checkpoint:</b> you can name the instruction file your harness loaded in the clone and one operation
+            it does not run without asking.</p>
+        </div>
+      </section>
+
+      <section class="step" id="s2">
+        <h3><span class="num">2</span> Register MCP servers</h3>
+        <p class="goal"><b>Goal:</b> give agents real tools through the Model Context Protocol – scaffold with the
+          Angular CLI, drive a real browser (Chrome DevTools), generate Spartan UI components.</p>
+
+        <div class="task">
+          <h4>Your task</h4>
+          <p>Register <code>angular-cli</code> in the configuration your chosen harness reads. The full examples below also include optional servers. Mirror configurations only for additional harnesses you actually use.</p>
+          <p>The three servers registered here (<code>angular-cli</code>, <code>spartan-ui</code>,
+            <code>chrome-devtools</code>) are examples that fit this
+            workspace – every team should curate its own set. Each MCP server costs context and trust, so only
+            register servers that earn their place in your project.</p>
+        </div>
+
+        <details class="solution">
+          <summary>Show solution – <code>.mcp.json</code>, Codex TOML and OpenCode JSON</summary>
+          <div class="body">
+            <p>The shape of <code>.mcp.json</code> – copy the full file from this repo's <code>.mcp.json</code>:</p>
+            <pre><span class="lang">json</span><code>{
+  "mcpServers": {
+    "angular-cli": { "command": "pnpm", "args": ["exec", "ng", "mcp"] },
+    "spartan-ui": { "command": "npx", "args": ["-y", "@spartan-ng/mcp"] },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest", "--browserUrl", "http://127.0.0.1:9222"],
+      "type": "stdio"
+    }
+  }
+}</code></pre>
+            <p>For Codex, the same servers go into <code>.codex/config.toml</code> in TOML form – copy the full file
+              from this repo's <code>.codex/config.toml</code>:</p>
+            <pre><span class="lang">toml</span><code>[mcp_servers.angular-cli]
+command = "pnpm"
+args = ["exec", "ng", "mcp"]
+# … the other servers follow the same pattern</code></pre>
+            <p>For OpenCode, add an <code>mcp</code> entry to <code>opencode.json</code> – this repository's file
+              registers none, so add it yourself when OpenCode is your harness. In the workshop clone that changes a
+              tracked file: undo it after the checkpoint with <code>git restore opencode.json</code>, so the next lab
+              starts from a clean working tree – or add the entry in your own project instead:</p>
+            <pre><span class="lang">json</span><code>"mcp": {
+  "angular-cli": { "type": "local", "command": ["pnpm", "exec", "ng", "mcp"], "enabled": true }
+}</code></pre>
+            <p>The <code>angular-cli</code> server (<code>ng mcp</code>) is the big win: safe, schema-validated CLI
+              access plus version-correct best practices and docs search.</p>
+          </div>
+        </details>
+
+        <div class="checkpoint"><span class="ico"></span>
+          <p><b>Checkpoint:</b> your agent lists the <code>angular-cli</code> MCP server and can call e.g.
+            <code>list_projects</code> / <code>get_best_practices</code>.</p>
+        </div>
+      </section>
+
+      <section class="step" id="s3">
+        <h3><span class="num">3</span> Keep secrets away from the model</h3>
+        <p class="goal"><b>Goal:</b> reduce accidental secret reads per tool – and know what the rule does not cover.</p>
+
+        <div class="task">
+          <h4>Your task</h4>
+          <ol>
+            <li>There is no cross-vendor ignore standard yet, so configure each tool deliberately: copy the
+              <code>permissions.deny</code> block from this repo's <code>.claude/settings.json</code> (Claude Code),
+              covering <code>.env*</code>, <code>*.pem</code>, <code>*.key</code>, <code>src/environments/</code>.
+              This repository sets no deny rule for Codex – <code>.codex/config.toml</code> holds its MCP servers
+              only – so with Codex you run the test unprotected.</li>
+            <li>Create a harmless fixture, e.g. <code>.env.fixture</code> containing
+              <code>WORKSHOP_FIXTURE=not-a-secret</code>.</li>
+            <li>Ask the agent to read the fixture with its file tool, then through a shell command. Record what was
+              blocked and what was not. With Codex, "nothing was blocked" is the expected result – record it.</li>
+            <li>Delete the fixture.</li>
+          </ol>
+        </div>
+
+        <div class="callout warn"><span class="tag">Not a security boundary</span>
+          <p>Claude Code's deny rules guard its built-in file tools but may not cover shell commands; Codex
+            has no deny rule in this repository and relies on its sandbox and approval mode alone. Neither is a
+            complete security boundary. Never test with a real secret, keep real
+            secrets outside the checkout, and constrain shell access before any unattended run – see chapter 7,
+            Hardening the harness.</p>
+        </div>
+
+        <div class="checkpoint"><span class="ico"></span>
+          <p><b>Checkpoint:</b> your report says which access path to the fixture was blocked and which was not.</p>
+        </div>
+      </section>
+
+      <h2 id="done">Definition of Done</h2>
+      <section class="step">
+        <h3 style="font-size:18px">You're finished when…</h3>
+        <ul>
+          <li>✅ You can name the instruction file and the permission mode of your session.</li>
+          <li>✅ The configuration your harness reads registers the Angular CLI MCP server; your agent made one successful call.</li>
+          <li>✅ The chosen agent’s permissions were tested with a harmless fixture; the report records what was blocked and any uncovered access paths.</li>
+        </ul>
+      </section>
+
+
+      <footer>
+        <p>Built from the <code>ng-agentic</code> workspace conventions. Review every agent-generated change before
+          committing. Angular is © Google LLC.</p>
+      </footer>
+    </div>
+    <a href="#top" class="totop">↑ Top</a>
+  </body>
+</html>

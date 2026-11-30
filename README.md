@@ -14,9 +14,10 @@ Start with [Lab 00](labs/00-getting-started.html), then follow the eight chapter
 build the stack, in the order of the [Guide to Agentic Engineering](https://agentic-software.io/agentic);
 the last three put it into practice.
 
-| #   | Chapter              | Labs                     |
-| --- | -------------------- | ------------------------ |
-| 1   | [Model](01-MODEL.md) | [01](labs/01-model.html) |
+| #   | Chapter                  | Labs                       |
+| --- | ------------------------ | -------------------------- |
+| 1   | [Model](01-MODEL.md)     | [01](labs/01-model.html)   |
+| 2   | [Harness](02-HARNESS.md) | [02](labs/02-harness.html) |
 
 [WORKSHOP.md](WORKSHOP.md) explains the chapter checkpoints and delivery record;
 [VERIFICATION.md](VERIFICATION.md) defines the checks used throughout.
@@ -245,3 +246,5 @@ day so the sessions start with a working toolchain:
   toolchain, and choose the project you will carry through the workshop.
 - [Lab 01 – Model](labs/01-model.html): assign a model to each role, record your configuration, and
   compare two configurations on one task.
+- [Lab 02 – Harness](labs/02-harness.html): find out what your harness loaded, make one Angular MCP
+  call, and test a secret-deny rule with a harmless fixture.
