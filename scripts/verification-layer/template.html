@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verification layer</title>
+    <style>
+      /* Layout: three figures of one system; written rules wear one hue, automated checks another, the agent review council wears violet, people wear the amber of the skills workflow chart. */
+      :root {
+        --ink: var(--foreground, #16181d);
+        --ink2: var(--muted-foreground, #5b616e);
+        --hair: var(--border, #dcdfe5);
+        --soft: var(--muted, #f3f4f6);
+        --rule: var(--chart-2, #01828d);
+        --check: var(--chart-1, #2f5fe0);
+        --rule-tint: color-mix(in srgb, var(--rule) 13%, transparent);
+        --check-tint: color-mix(in srgb, var(--check) 13%, transparent);
+        /* amber 100, 500, 600 and 900 */
+        --you-fill: #fef3c7;
+        --you-line: #f59e0b;
+        --you-dash: #d97706;
+        --you-ink: #78350f;
+        /* purple 050, 400 and 700; the 400 line keeps 3:1 on light and dark grounds */
+        --ai-fill: #f3e8fe;
+        --ai-line: #9d43f7;
+        --ai-dash: #9d43f7;
+        --ai-ink: #500c93;
+        --mono: var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-sans, system-ui, -apple-system, 'Segoe UI', sans-serif);
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      code {
+        font-family: var(--mono);
+        font-size: 0.9em;
+      }
+      .hdr,
+      .ftr {
+        display: none;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--hair);
+        padding-bottom: 8px;
+      }
+      .tabs button {
+        font: inherit;
+        font-weight: 550;
+        color: var(--ink2);
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        padding: 4px 12px;
+        cursor: pointer;
+      }
+      .tabs button:hover {
+        color: var(--ink);
+        background: var(--soft);
+      }
+      .tabs button[aria-selected='true'] {
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+      .tabs button:focus-visible,
+      svg .node:focus-visible {
+        outline: 2px solid var(--ring, var(--check));
+        outline-offset: 2px;
+      }
+      .stack {
+        display: grid;
+      }
+      .v {
+        grid-area: 1 / 1;
+        visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+      }
+      .v.on {
+        visibility: visible;
+      }
+      .claim {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        text-wrap: balance;
+        max-width: 64ch;
+      }
+      .note {
+        margin: 0;
+        color: var(--ink2);
+        font-size: 12px;
+        max-width: 84ch;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        font-size: 11.5px;
+        color: var(--ink2);
+      }
+      .key span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sw {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        flex: none;
+      }
+      .sw.r {
+        background: var(--rule);
+      }
+      .sw.c {
+        background: var(--check);
+      }
+      .sw.h {
+        background: var(--you-fill);
+        border: 1px solid var(--you-line);
+      }
+      .sw.a {
+        background: var(--ai-fill);
+        border: 1px solid var(--ai-line);
+      }
+      .sw.ln {
+        width: 18px;
+        height: 0;
+        border-radius: 0;
+        border-top: 1.5px solid var(--ink2);
+      }
+      .sw.ln.c {
+        background: none;
+        border-top: 1.5px solid var(--check);
+      }
+      .sw.ln.d {
+        border-top: 1.5px dashed var(--you-dash);
+      }
+      .sw.ln.a {
+        border-top: 1.5px dashed var(--ai-dash);
+      }
+
+      /* layers */
+      .sieve {
+        display: grid;
+        grid-template-columns: 208px minmax(0, 1fr) 124px;
+        column-gap: 18px;
+      }
+      .sieve > .hd {
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--ink2);
+        padding-bottom: 5px;
+      }
+      .lay,
+      .catch,
+      .runs {
+        padding: 9px 0;
+        border-top: 1px solid var(--hair);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+      }
+      .bar {
+        width: var(--w);
+        margin: 0 auto;
+        border: 1px solid var(--check);
+        background: var(--check-tint);
+        border-radius: 4px;
+        padding: 8px 6px;
+        text-align: center;
+      }
+      .bar.r {
+        border-color: var(--rule);
+        background: var(--rule-tint);
+      }
+      .bar.h {
+        border-color: var(--you-line);
+        background: var(--you-fill);
+        color: var(--you-ink);
+      }
+      .bar.h small {
+        color: var(--you-ink);
+      }
+      .bar.a {
+        border-color: var(--ai-line);
+        background: var(--ai-fill);
+        color: var(--ai-ink);
+      }
+      .bar.a small {
+        color: var(--ai-ink);
+      }
+      .bar b {
+        display: block;
+        font-size: 12.5px;
+      }
+      .bar small {
+        color: var(--ink2);
+        font-size: 10.5px;
+      }
+      .catch {
+        gap: 3px;
+      }
+      .catch > span {
+        color: var(--ink2);
+        font-size: 12px;
+      }
+      .catch .eg {
+        color: var(--ink);
+        font-size: 11.5px;
+        padding-left: 8px;
+        border-left: 2px solid var(--hair);
+        margin-top: 2px;
+      }
+      .eg em {
+        font-style: normal;
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink2);
+        margin-right: 6px;
+      }
+      .pills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+      }
+      .pill {
+        font-size: 10px;
+        text-align: center;
+        border-radius: 999px;
+        padding: 1px 0;
+        border: 1px dashed var(--hair);
+        color: var(--ink2);
+        opacity: 0.6;
+      }
+      .pill.on {
+        opacity: 1;
+        color: var(--ink);
+        font-weight: 600;
+        border: 1px solid var(--check);
+        background: var(--check-tint);
+      }
+      .pill.on.human {
+        border-color: var(--you-line);
+        background: var(--you-fill);
+        color: var(--you-ink);
+      }
+      .pill.on.agent {
+        border-color: var(--ai-line);
+        background: var(--ai-fill);
+        color: var(--ai-ink);
+      }
+      .always {
+        font-size: 11px;
+        color: var(--ink2);
+      }
+      .ship {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--hair);
+        padding-top: 9px;
+        font-size: 12px;
+        color: var(--ink2);
+      }
+
+      /* map */
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-width: 660px;
+        font-family: inherit;
+      }
+      svg .t {
+        fill: var(--ink);
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      svg .m {
+        fill: var(--ink2);
+        font-size: 10.5px;
+      }
+      svg .c {
+        fill: var(--ink);
+        font-size: 10px;
+        font-family: var(--mono);
+      }
+      svg .h {
+        fill: var(--ink2);
+        font-size: 10.5px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      svg .e {
+        stroke: var(--ink2);
+        stroke-width: 1.2;
+        fill: none;
+        opacity: 0.8;
+        transition: opacity 0.12s;
+      }
+      svg .e.d {
+        stroke: var(--you-dash);
+        stroke-dasharray: 4 3;
+        opacity: 1;
+      }
+      svg .e.a {
+        stroke: var(--ai-dash);
+        stroke-dasharray: 4 3;
+        opacity: 1;
+      }
+      svg .ahy {
+        fill: var(--you-dash);
+      }
+      svg .aha {
+        fill: var(--ai-dash);
+      }
+      svg .ah {
+        fill: var(--ink2);
+      }
+      svg .ahc {
+        fill: var(--check);
+      }
+      svg .bk {
+        stroke: var(--check);
+        stroke-width: 1.4;
+        fill: none;
+      }
+      svg .bk.a {
+        stroke: var(--ai-dash);
+        stroke-dasharray: 4 3;
+      }
+      svg .bk.d {
+        stroke: var(--you-dash);
+        stroke-dasharray: 4 3;
+      }
+      svg .np {
+        fill: none;
+        stroke: var(--ink2);
+      }
+      svg .nw {
+        fill: var(--soft);
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+      svg .nr {
+        fill: var(--rule-tint);
+        stroke: var(--rule);
+      }
+      svg .nc {
+        fill: var(--check-tint);
+        stroke: var(--check);
+      }
+      svg .nh {
+        fill: var(--you-fill);
+        stroke: var(--you-line);
+      }
+      svg .you text {
+        fill: var(--you-ink);
+      }
+      svg .na {
+        fill: var(--ai-fill);
+        stroke: var(--ai-line);
+      }
+      svg .agent text {
+        fill: var(--ai-ink);
+      }
+      svg .grp {
+        fill: none;
+        stroke: var(--hair);
+        stroke-dasharray: 2 3;
+      }
+      svg .rl {
+        stroke: var(--rule);
+        opacity: 0.5;
+      }
+      svg .node {
+        cursor: default;
+        transition: opacity 0.12s;
+      }
+      svg.hl .node:not(.lit) {
+        opacity: 0.3;
+      }
+      svg.hl .e[data-a]:not(.lit) {
+        opacity: 0.1;
+      }
+      svg.hl .e.lit {
+        opacity: 1;
+        stroke: var(--ink);
+        stroke-width: 1.6;
+      }
+      svg.hl .e.d.lit {
+        stroke: var(--you-dash);
+      }
+      svg.hl .e.a.lit {
+        stroke: var(--ai-dash);
+      }
+
+      /* static export: one figure per page, fixed light ground, header and date */
+      .png body {
+        background: #fff;
+        width: 920px;
+        padding: 36px 40px 30px;
+      }
+      .png .tabs,
+      .png .live,
+      .png .v {
+        display: none;
+      }
+      .png .stack {
+        display: block;
+      }
+      .png.only-v1 #v1,
+      .png.only-v2 #v2,
+      .png.only-v3 #v3 {
+        display: flex;
+        visibility: visible;
+      }
+      .png .hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        border-bottom: 1px solid var(--hair);
+        padding-bottom: 10px;
+      }
+      .png .hdr b {
+        font-size: 18px;
+        font-weight: 650;
+      }
+      .png .hdr span,
+      .png .ftr {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--ink2);
+      }
+      .png .ftr {
+        display: block;
+        border-top: 1px solid var(--hair);
+        padding-top: 10px;
+      }
+      .png .claim {
+        font-size: 15px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        svg .e,
+        svg .node {
+          transition: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .sieve {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sieve > .hd {
+          display: none;
+        }
+        .catch,
+        .runs {
+          border-top: 0;
+          padding-top: 0;
+        }
+        .pills {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hdr"><b>Verification layer</b><span>a typical TypeScript project</span></div>
+      <div class="tabs" role="tablist" aria-label="Three views of the verification layer">
+        <button id="t1" role="tab" aria-selected="true" aria-controls="v1">Layers</button>
+        <button id="t2" role="tab" aria-selected="false" aria-controls="v2" tabindex="-1">Rule to check</button>
+        <button id="t3" role="tab" aria-selected="false" aria-controls="v3" tabindex="-1">Feedback loop</button>
+      </div>
+      <div class="stack">
+        <section class="v on" id="v1" role="tabpanel" aria-labelledby="t1">
+          <p class="claim">
+            Eight layers between an idea and the release. Each one stops what the layers before it cannot see, and each
+            takes longer to answer.
+          </p>
+          <div class="sieve">
+            <div class="hd">every change enters here ↓</div>
+            <div class="hd">what the layer stops</div>
+            <div class="hd">runs at</div>
+            %%ROWS%%
+            <div class="ship">↓ ships in the next release</div>
+          </div>
+          <div class="key">
+            <span><i class="sw r"></i>written rule</span>
+            <span><i class="sw c"></i>automated check</span>
+            <span><i class="sw a"></i>agent review</span>
+            <span><i class="sw h"></i>person</span>
+            <span
+              >Runs at: commit hook; author, before the first push (done checklist, council); PR; release
+              pipeline.</span
+            >
+          </div>
+          <p class="note">
+            Bar widths show the order of the layers, not a measured share of defects. Line coverage is not measured.
+          </p>
+        </section>
+
+        <section class="v" id="v2" role="tabpanel" aria-labelledby="t2">
+          <p class="claim">
+            From written rule to check. The standards point to the style guide; eight of its twelve documents have a
+            tool behind them, four rely on review alone: the agent council, people, or both.
+          </p>
+          <div class="scroll">%%SVG%%</div>
+          <div class="key">
+            <span><i class="sw r"></i>written rule</span>
+            <span><i class="sw c"></i>automated check</span>
+            <span><i class="sw a"></i>agent review</span>
+            <span><i class="sw h"></i>person</span>
+            <span><i class="sw ln"></i>enforced by a tool</span>
+            <span><i class="sw ln a"></i>checked by the council</span>
+            <span><i class="sw ln d"></i>checked by a person</span>
+          </div>
+          <p class="note">
+            <span class="live">Hover or focus a guide or a check to trace its connections. </span>The council reads
+            every diff before it is pushed, people read every pull request; the dashed lines mark where a review is the
+            main check. Agent reviews prepare the human review, they never replace it. Rule names are examples of what a
+            typical TypeScript project configures.
+          </p>
+        </section>
+
+        <section class="v" id="v3" role="tabpanel" aria-labelledby="t3">
+          <p class="claim">
+            One change, three loops. The agent closes the inner one alone; every loop further out answers later and
+            costs a person's attention.
+          </p>
+          <div class="scroll">%%LOOP%%</div>
+          <div class="key">
+            <span><i class="sw r"></i>written rule</span>
+            <span><i class="sw c"></i>automated check</span>
+            <span><i class="sw a"></i>agent review</span>
+            <span><i class="sw h"></i>person</span>
+            <span><i class="sw ln"></i>passed: the change moves on</span>
+            <span><i class="sw ln c"></i>failed: back to the agent</span>
+          </div>
+          <p class="note">
+            Arc length shows the order of the loops, not measured time. The inner loop is the done checklist of the
+            coding standards; the council runs before the first push, the human review on the pull request.
+          </p>
+        </section>
+      </div>
+      <div class="ftr">Example: the verification layers of a typical TypeScript project</div>
+    </div>
+    <script>
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const show = (tab) => {
+        for (const t of tabs) {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on);
+        }
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => show(t));
+        t.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          const next = tabs[(i + 1) % tabs.length];
+          show(next);
+          next.focus();
+        });
+      });
+
+      const map = document.getElementById('map');
+      const nodes = [...map.querySelectorAll('.node')];
+      const edges = [...map.querySelectorAll('.e[data-a]')];
+      const trace = (id) => {
+        const lit = new Set([id]);
+        for (const e of edges) {
+          const hit = e.dataset.a === id || e.dataset.b === id;
+          e.classList.toggle('lit', hit);
+          if (hit) lit.add(e.dataset.a).add(e.dataset.b);
+        }
+        for (const n of nodes) n.classList.toggle('lit', lit.has(n.dataset.id));
+        map.classList.add('hl');
+      };
+      const clear = () => map.classList.remove('hl');
+      for (const n of nodes) {
+        n.addEventListener('pointerenter', () => trace(n.dataset.id));
+        n.addEventListener('pointerleave', clear);
+        n.addEventListener('focus', () => trace(n.dataset.id));
+        n.addEventListener('blur', clear);
+      }
+      document.documentElement.dataset.h = Math.ceil(document.body.getBoundingClientRect().height);
+    </script>
+  </body>
+</html>

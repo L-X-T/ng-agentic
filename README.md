@@ -14,11 +14,12 @@ Start with [Lab 00](labs/00-getting-started.html), then follow the eight chapter
 build the stack, in the order of the [Guide to Agentic Engineering](https://agentic-software.io/agentic);
 the last three put it into practice.
 
-| #   | Chapter                                    | Labs                                |
-| --- | ------------------------------------------ | ----------------------------------- |
-| 1   | [Model](01-MODEL.md)                       | [01](labs/01-model.html)            |
-| 2   | [Harness](02-HARNESS.md)                   | [02](labs/02-harness.html)          |
-| 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md) | [03](labs/03-orchestrator-app.html) |
+| #   | Chapter                                        | Labs                                  |
+| --- | ---------------------------------------------- | ------------------------------------- |
+| 1   | [Model](01-MODEL.md)                           | [01](labs/01-model.html)              |
+| 2   | [Harness](02-HARNESS.md)                       | [02](labs/02-harness.html)            |
+| 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md)     | [03](labs/03-orchestrator-app.html)   |
+| 4   | [Verification layer](04-VERIFICATION-LAYER.md) | [04](labs/04-verification-layer.html) |
 
 [WORKSHOP.md](WORKSHOP.md) explains the chapter checkpoints and delivery record;
 [VERIFICATION.md](VERIFICATION.md) defines the checks used throughout.
@@ -251,3 +252,5 @@ day so the sessions start with a working toolchain:
   call, and test a secret-deny rule with a harmless fixture.
 - [Lab 03 – Orchestrator App](labs/03-orchestrator-app.html): give a thread its own worktree, run two
   threads side by side, and track which one needs you.
+- [Lab 04 – Verification Layer](labs/04-verification-layer.html): add Prettier, ESLint and the
+  pre-commit hook to your own project, then map your seven verification layers.

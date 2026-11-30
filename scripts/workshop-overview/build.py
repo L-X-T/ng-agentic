@@ -25,7 +25,7 @@ stack = [  # bottom layer first
     ('1. Model', 'one model per role: plan · implement · review'),
     ('2. Harness', 'instruction file · MCP servers · permissions'),
     ('3. Orchestrator app', 'one thread, one worktree'),
-    ('4. Verification layer', 'seven layers, machines first'),
+    ('4. Verification layer', 'eight layers, machines first'),
     ('5. Instructions and skills', 'the repo is the prompt'),
 ]
 

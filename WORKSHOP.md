@@ -61,7 +61,7 @@ quietly moving required work into homework.
 | 12:20–13:10 | Lunch                  |                                                                                             |                                              |
 | 13:10–14:20 | 3 Orchestrator app     | One thread in its own worktree; second thread tracked by state; worktree removed            | Companion apps                               |
 | 14:20–14:40 | Break                  |                                                                                             |                                              |
-| 14:40–16:15 | 4 Verification layer   | Tooling steps on your own project; contract result; seven-layer table with a stopped defect | Stretch goals of the lab                     |
+| 14:40–16:15 | 4 Verification layer   | Tooling steps on your own project; contract result; eight-layer table with a stopped defect | Stretch goals of the lab                     |
 | 16:15–16:30 | Day 1 debrief          | Checkpoint reached and blocking step                                                        |                                              |
 
 ### Day 2
