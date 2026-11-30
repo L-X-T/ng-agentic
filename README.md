@@ -2,11 +2,26 @@
 
 ![Agentic Engineering workshop overview](AE-workshop-overview.png)
 
-This sketch outlines the Agentic Engineering workshop arc: one model per role, a harness that loads the repository's rules, an orchestrator app that keeps parallel threads apart, a verification layer the agent checks its own work against, and the instructions and skills that tell it what good looks like – then prompting and reviewing, the two bookends of every agentic loop, AI-supported workflows with a human in the loop or fully autonomous, targeted Angular refactoring, and the adoption: what agentic engineering costs, how it scales to teams and monorepos, and where it is heading. It connects directly to my recent [Agentic Engineering blog post series](https://www.angulararchitects.io/blog/best-llms-for-angular/), where I walk through the model choices, app and harness tradeoffs, costs, data privacy questions, and final setup recommendations behind the workshop.
+This sketch outlines the Agentic Engineering workshop arc: one model per role, a harness that loads the repository's rules, an orchestrator app that keeps parallel threads apart, a verification layer the agent checks its own work against, and the instructions and skills that tell it what good looks like – then prompting and reviewing, the two bookends of every agentic loop, AI-supported workflows with a human in the loop or fully autonomous, targeted Angular refactoring, and the adoption: what agentic engineering costs, how it scales to teams and monorepos, and where it is heading. The workshop intro slides are available in [AE-intro.pdf](AE-intro.pdf). It connects directly to my recent [Agentic Engineering blog post series](https://www.angulararchitects.io/blog/best-llms-for-angular/), where I walk through the model choices, app and harness tradeoffs, costs, data privacy questions, and final setup recommendations behind the workshop.
 
 A practical Angular workspace starter with modern best practices, AI-ready tooling, and scalable project setup guidance.
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.0 on June 6th, 2026.
+
+## Workshop entry point
+
+Start with [Lab 00](labs/00-getting-started.html), then follow the eight chapters. The first five
+build the stack, in the order of the [Guide to Agentic Engineering](https://agentic-software.io/agentic);
+the last three put it into practice.
+
+| #   | Chapter              | Labs                     |
+| --- | -------------------- | ------------------------ |
+| 1   | [Model](01-MODEL.md) | [01](labs/01-model.html) |
+
+[WORKSHOP.md](WORKSHOP.md) explains the chapter checkpoints and delivery record;
+[VERIFICATION.md](VERIFICATION.md) defines the checks used throughout.
+The commands below also document how this repository was built, commit by commit: the tooling of
+chapter 4, the instructions of chapter 5, and the harness files and MCP servers of chapter 2.
 
 ## Generate a new project with the CLI
 
@@ -115,7 +130,7 @@ There are two remaining issues that we need to fix manually:
   5:47  error  Missing return type on function  @typescript-eslint/explicit-function-return-type
 ```
 
-Because these are mechanical fixes, we can ask `codex` or another agent to make them for us.
+Because these are mechanical fixes, we can ask `codex` or another agent to make them for us. The `OnPush` rule was removed from the configuration later: `OnPush` is the default in Angular v22+, and the style guide says not to set it explicitly.
 
 ## Angular Coding Style Guide
 
@@ -131,7 +146,7 @@ This commit replaces the generic Angular guidance file with two files. [`CODING_
 
 Two things to keep in mind when adopting these instructions:
 
-- **They are tuned for a specific model generation.** These instructions were developed and tested against Opus 4.5 to Opus 4.8 and GPT-5.2 to GPT-5.5. Now that the next, more intelligent generation has arrived – Fable 5.1, Opus 5.5, GPT-6 Astra, GPT-6.1 Sol – that reevaluation is due: check whether the detailed instructions on Angular and TypeScript best practices are still necessary to get high-quality code output, or whether the newer models already internalize them. Treat this as a constantly evolving instruction set, not a finished artifact.
+- **They are tuned for a specific model generation.** These instructions were developed and tested against Opus 4.5 to Opus 4.8 and GPT-5.2 to GPT-5.5. Now that the next, more intelligent generation has arrived – Fable 5.2, Opus 5.5, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon – that reevaluation is due: check whether the detailed instructions on Angular and TypeScript best practices are still necessary to get high-quality code output, or whether the newer models already internalize them. Treat this as a constantly evolving instruction set, not a finished artifact.
 - **Less can be more.** Parts of the community argue that shorter instruction files outperform long ones, because every rule competes for the model's attention. So don't copy this file verbatim – play around with the instructions, measure what actually changes your output quality, and fine-tune them for your own projects and workflows.
 
 ## Finish the AI Setup
@@ -140,16 +155,18 @@ In the last commit we wrapped up the agentic tooling so every AI tool – Claude
 
 - **Reduced accidental secret reads per tool** – there's no cross-vendor ignore standard yet, so
   configure each tool deliberately. Claude Code's `permissions.deny` rules guard its built-in file
-  tools but may not cover shell commands. Codex's `no-secrets` filesystem profile applies its deny
-  patterns across filesystem access, including shell commands, when that profile is active. Neither
+  tools but may not cover shell commands. Codex has no deny rule in this repository and relies on its
+  sandbox and approval mode alone. Neither
   mechanism is a complete security boundary. Verify the configured behavior with a harmless fixture,
   keep real secrets outside the checkout, use sandboxing for filesystem isolation, constrain shell
   access for unattended runs, and prefer short-lived, scoped credentials.
 - **Registered MCP servers** in `.mcp.json` (Angular CLI, Spartan UI and Chrome DevTools) and
   mirrored them into the tool-specific locations that don't read the root file:
-  `.vscode/mcp.json`, `.junie/mcp/mcp.json` and `.codex/config.toml`.
+  `.vscode/mcp.json`, `.junie/mcp/mcp.json` and `.codex/config.toml`. These three servers are examples
+  that fit this workspace – every team should curate its own set. Each MCP server costs context and
+  trust, so only register servers that earn their place in your project.
 - **Added thin per-agent files** (`.cursorrules`, `.clinerules`, `.junie/AGENTS.md`, `.gemini/GEMINI.md`, `.windsurf/rules/guidelines.md`, `.github/copilot-instructions.md`) that defer to `AGENTS.md` and `CODING_STANDARDS.md`, plus `.claude/settings.json` to enable the project MCP servers.
-- **Renamed `.prettierrc` to `.prettierrc.json`** and added an `ng:update` script to `package.json` for upgrading Angular.
+- **Moved the Prettier configuration into `prettier.config.js`** and added an `ng:update` script to `package.json` for upgrading Angular.
 
 ## Feedback Loops
 
@@ -176,11 +193,13 @@ Some tools, including Codex, provide an internal browser that agents can use for
 
 E2E tests exercise real user flows in the browser, so they catch integration and interaction bugs that linting and builds miss. When a Playwright or Cypress run fails, screenshots, traces, logs, and failure messages become focused feedback that an agent can use to repair the feature.
 
+With that in place, the setup is ready to take for a spin – see Step 3 of Lab 05a (take it for a spin: validate the setup).
+
 ## Recommended AI Companion Apps
 
 Agentic work changes what you do all day: less typing code, more talking to agents, reviewing diffs, and shuttling context between apps. These eight companion apps support exactly that. None of the links below are referral links, just my pure recommendations – the only exception is the Wispr Flow link, and that one is written out so you can see it.
 
-### Must Use
+### Optional companion apps
 
 #### Wispr Flow
 
@@ -198,7 +217,7 @@ We preferably drive agents from super apps like Codex, Claude Desktop, Cursor, o
 
 You constantly shuttle prompts, snippets, and screenshots between agents, editors, and browsers. [Raycast](https://raycast.com) (mac) or [Ditto](https://ditto-cp.sourceforge.io) (win) make sure you never lose one to the next copy.
 
-### Should Use
+### More optional tools
 
 #### GitHub CLI
 
@@ -215,3 +234,14 @@ Agentic workflows produce a lot of Markdown – plans, reviews, docs like this o
 #### Window Manager / Split Screen Helper
 
 Agent, editor, and browser side by side is the standard layout – [Rectangle](https://rectangleapp.com) (mac) or [FancyZones](https://learn.microsoft.com/en-us/windows/powertoys/fancyzones) (win, part of PowerToys) get you there with one shortcut.
+
+## Hands-on Labs
+
+The workshop labs are designed to be applied to your own Angular workspace, not just this
+repository. [Lab 00](labs/00-getting-started.html) is pre-work – finish it before the workshop
+day so the sessions start with a working toolchain:
+
+- [Lab 00 – Getting Started](labs/00-getting-started.html): install this workspace, verify the
+  toolchain, and choose the project you will carry through the workshop.
+- [Lab 01 – Model](labs/01-model.html): assign a model to each role, record your configuration, and
+  compare two configurations on one task.
