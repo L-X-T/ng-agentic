@@ -14,12 +14,13 @@ Start with [Lab 00](labs/00-getting-started.html), then follow the eight chapter
 build the stack, in the order of the [Guide to Agentic Engineering](https://agentic-software.io/agentic);
 the last three put it into practice.
 
-| #   | Chapter                                        | Labs                                  |
-| --- | ---------------------------------------------- | ------------------------------------- |
-| 1   | [Model](01-MODEL.md)                           | [01](labs/01-model.html)              |
-| 2   | [Harness](02-HARNESS.md)                       | [02](labs/02-harness.html)            |
-| 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md)     | [03](labs/03-orchestrator-app.html)   |
-| 4   | [Verification layer](04-VERIFICATION-LAYER.md) | [04](labs/04-verification-layer.html) |
+| #   | Chapter                                                  | Labs                                                           |
+| --- | -------------------------------------------------------- | -------------------------------------------------------------- |
+| 1   | [Model](01-MODEL.md)                                     | [01](labs/01-model.html)                                       |
+| 2   | [Harness](02-HARNESS.md)                                 | [02](labs/02-harness.html)                                     |
+| 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md)               | [03](labs/03-orchestrator-app.html)                            |
+| 4   | [Verification layer](04-VERIFICATION-LAYER.md)           | [04](labs/04-verification-layer.html)                          |
+| 5   | [Instructions and skills](05-INSTRUCTIONS-AND-SKILLS.md) | [05a](labs/05a-instructions.html), [05b](labs/05b-skills.html) |
 
 [WORKSHOP.md](WORKSHOP.md) explains the chapter checkpoints and delivery record;
 [VERIFICATION.md](VERIFICATION.md) defines the checks used throughout.
@@ -196,7 +197,7 @@ Some tools, including Codex, provide an internal browser that agents can use for
 
 E2E tests exercise real user flows in the browser, so they catch integration and interaction bugs that linting and builds miss. When a Playwright or Cypress run fails, screenshots, traces, logs, and failure messages become focused feedback that an agent can use to repair the feature.
 
-With that in place, the setup is ready to take for a spin – see Step 3 of Lab 05a (take it for a spin: validate the setup).
+With that in place, the setup is ready to take for a spin – see [Step 3 of Lab 05a (take it for a spin: validate the setup)](labs/05a-instructions.html#s3).
 
 ## Recommended AI Companion Apps
 
@@ -238,6 +239,23 @@ Agentic workflows produce a lot of Markdown – plans, reviews, docs like this o
 
 Agent, editor, and browser side by side is the standard layout – [Rectangle](https://rectangleapp.com) (mac) or [FancyZones](https://learn.microsoft.com/en-us/windows/powertoys/fancyzones) (win, part of PowerToys) get you there with one shortcut.
 
+## Instructions and Skills
+
+Beyond the shared conventions, this workspace ships a library of **agent skills** under
+`.agents/skills/` – focused, reusable capabilities an AI agent can invoke for Angular work
+(generating a new app, signal forms, data access, SignalStore state, migrations, refactoring,
+accessibility, performance and security reviews, prototyping, unit and e2e tests, verifying a
+feature in the browser) and for the agentic process itself (skill authoring, brainstorming and grilling, plan
+execution, test-driven development, bug diagnosis, code review, prose de-slopping, handover, git
+stack rewrites, and the delivery path from a GitHub issue through a review council to a babysat
+pull request). Each skill is a folder with a `SKILL.md` plus optional `references/`,
+`scripts/`, or `assets/` support files loaded just in time, split into **custom** skills
+authored here (MIT-licensed) and **third-party** skills adapted from public sources with their
+origins and local adaptations recorded.
+
+See [`05-INSTRUCTIONS-AND-SKILLS.md`](05-INSTRUCTIONS-AND-SKILLS.md#skills) for the full directory – every skill with a one-line description,
+grouped into custom and third-party.
+
 ## Hands-on Labs
 
 The workshop labs are designed to be applied to your own Angular workspace, not just this
@@ -253,4 +271,8 @@ day so the sessions start with a working toolchain:
 - [Lab 03 – Orchestrator App](labs/03-orchestrator-app.html): give a thread its own worktree, run two
   threads side by side, and track which one needs you.
 - [Lab 04 – Verification Layer](labs/04-verification-layer.html): add Prettier, ESLint and the
-  pre-commit hook to your own project, then map your seven verification layers.
+  pre-commit hook to your own project, then map your eight verification layers.
+- [Lab 05a – Agent Instructions](labs/05a-instructions.html): write the style guide,
+  `CODING_STANDARDS.md` and `AGENTS.md` for your project, and validate that an agent follows them.
+- [Lab 05b – Agent Skills](labs/05b-skills.html): use one or two skills on your own project, then
+  create a custom skill for a repeatable process.

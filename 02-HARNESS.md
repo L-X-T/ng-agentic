@@ -65,7 +65,7 @@ with one entry point and thin pointers:
   [`CODING_STANDARDS.md`](CODING_STANDARDS.md).
 
 Project rules go into `CODING_STANDARDS.md`, agent permissions into `AGENTS.md`, model routing into
-the matching harness file. Chapter 5 writes these files; the
+the matching harness file. [Chapter 5](05-INSTRUCTIONS-AND-SKILLS.md) writes these files; the
 [README](README.md#finish-the-ai-setup) records the commit that wired them.
 
 ## Tools: MCP Servers

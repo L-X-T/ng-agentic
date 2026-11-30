@@ -48,7 +48,7 @@ you can actually use.
   diff a human reviews, so obedience to the plan and the project rules counts more than brilliance.
 - **A review is worth most when it comes from a model that did not write the code.** An author
   rarely finds its own blind spots. Part 2 of chapter 6
-  turns that into a practice, and the `review-council`
+  turns that into a practice, and the [`review-council`](.agents/skills/review-council/SKILL.md)
   skill into a procedure.
 
 With a single model you still have all the roles. Use a fresh session for the review and record that

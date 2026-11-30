@@ -48,7 +48,7 @@ What a linter finds, no human should have to look for. Two consequences:
   cannot judge – see chapter 6, Let the machines go first.
 
 The first layer is the odd one: standards and a style guide run nowhere. They work before the code
-exists, by telling the agent what good looks like. Chapter 5 writes
+exists, by telling the agent what good looks like. [Chapter 5](05-INSTRUCTIONS-AND-SKILLS.md) writes
 them.
 
 ## From Written Rule to Check

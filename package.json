@@ -13,6 +13,8 @@
     "lint": "ng lint",
     "workshop:check": "node scripts/workshop-check.mjs",
     "workshop:material": "node scripts/check-material.mjs",
+    "generate:app-template": "node scripts/generate-app-template.mjs",
+    "verify:app-template": "node scripts/verify-app-template.mjs",
     "ng:update": "ng update @angular/cli @angular/core angular-eslint @angular-eslint/builder"
   },
   "lint-staged": {
