@@ -14,15 +14,16 @@ Start with [Lab 00](labs/00-getting-started.html), then follow the eight chapter
 build the stack, in the order of the [Guide to Agentic Engineering](https://agentic-software.io/agentic);
 the last three put it into practice.
 
-| #   | Chapter                                                  | Labs                                                                           |
-| --- | -------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 1   | [Model](01-MODEL.md)                                     | [01](labs/01-model.html)                                                       |
-| 2   | [Harness](02-HARNESS.md)                                 | [02](labs/02-harness.html)                                                     |
-| 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md)               | [03](labs/03-orchestrator-app.html)                                            |
-| 4   | [Verification layer](04-VERIFICATION-LAYER.md)           | [04](labs/04-verification-layer.html)                                          |
-| 5   | [Instructions and skills](05-INSTRUCTIONS-AND-SKILLS.md) | [05a](labs/05a-instructions.html), [05b](labs/05b-skills.html)                 |
-| 6   | [Prompt and review](06-PROMPT-AND-REVIEW.md)             | [06a](labs/06a-prompting.html), [06b](labs/06b-reviewing.html)                 |
-| 7   | [Workflows](07-WORKFLOWS.md)                             | [07a](labs/07a-hitl-workflows.html), [07b](labs/07b-autonomous-workflows.html) |
+| #   | Chapter                                                    | Labs                                                                           |
+| --- | ---------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 1   | [Model](01-MODEL.md)                                       | [01](labs/01-model.html)                                                       |
+| 2   | [Harness](02-HARNESS.md)                                   | [02](labs/02-harness.html)                                                     |
+| 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md)                 | [03](labs/03-orchestrator-app.html)                                            |
+| 4   | [Verification layer](04-VERIFICATION-LAYER.md)             | [04](labs/04-verification-layer.html)                                          |
+| 5   | [Instructions and skills](05-INSTRUCTIONS-AND-SKILLS.md)   | [05a](labs/05a-instructions.html), [05b](labs/05b-skills.html)                 |
+| 6   | [Prompt and review](06-PROMPT-AND-REVIEW.md)               | [06a](labs/06a-prompting.html), [06b](labs/06b-reviewing.html)                 |
+| 7   | [Workflows](07-WORKFLOWS.md)                               | [07a](labs/07a-hitl-workflows.html), [07b](labs/07b-autonomous-workflows.html) |
+| 8   | [Refactoring and adoption](08-REFACTORING-AND-ADOPTION.md) | [08a](labs/08a-refactoring.html), [08b](labs/08b-adoption.html)                |
 
 [WORKSHOP.md](WORKSHOP.md) explains the chapter checkpoints and delivery record;
 [VERIFICATION.md](VERIFICATION.md) defines the checks used throughout.
@@ -315,6 +316,45 @@ invariant is only deferred, never waived.
 
 Climb the ladder in [Lab 07b – Autonomous Workflows](labs/07b-autonomous-workflows.html).
 
+## Refactoring and Adoption
+
+### Refactoring Angular
+
+Turning a dusty, legacy component into modern, signal-based Angular has its own playbook in
+[`08-REFACTORING-AND-ADOPTION.md`](08-REFACTORING-AND-ADOPTION.md#part-1--refactoring-legacy-angular): a repeatable **7-step blueprint** – Analyse → Declutter →
+Update → Modernize → Type → Refactor → Review – wrapped in AI guardrails and a verify-every-step
+gauntlet (build → lint → format → test); step 3, Update, runs once per workspace, not per
+component. It is driven by the
+[`ng-refactor`](.agents/skills/ng-refactor/SKILL.md) skill (which pairs with
+[`ng-migrate`](.agents/skills/ng-migrate/SKILL.md) for the official migration schematics), and you
+can work it end-to-end on a real component in
+[Lab 08a – Refactoring a Dusty Angular Component](labs/08a-refactoring.html).
+
+The fallback table feature in this workspace intentionally carries lint debt for the refactoring
+exercise; record that red baseline before changing production code. The intentional debt extends
+to the workspace shell: the app deliberately runs zone-based change detection (an explicit,
+documented exception in [`CODING_STANDARDS.md`](CODING_STANDARDS.md)) and relaxed build budgets in
+`angular.json` to host the legacy table. The legacy table components are explicitly pinned to
+`ChangeDetectionStrategy.Eager` – the v22 name for the former default semantics, and what `ng update`
+pins on migrated legacy components. The exercise's core target is moving them to `OnPush`; restoring zoneless and
+tightening the budgets is the bonus round, since legacy code usually depends on zone-driven
+timing and only survives the jump to zoneless after OnPush and the signal migration have landed.
+
+### Adoption and Outlook
+
+The closing part steps back from technique: [`08-REFACTORING-AND-ADOPTION.md`](08-REFACTORING-AND-ADOPTION.md#part-2--adoption-and-outlook) sums up the arc –
+one model per role, the harness, the threads and worktrees, the verification layer, the instructions
+where the repo is the prompt, the skills, the five-part prompt, the two review passes,
+the pyramid, the ladder, and the blueprint, all held together by one invariant – and adds the
+economics the other chapters only touched: flat subscriptions vs. token pricing, evaluating model
+configurations on your own acceptance cases, and spend caps before you climb the autonomy ladder,
+with value measured in accepted outcomes – reviewed changes, correct diagnoses, justified rejections –
+rather than tokens burned. From there it looks outward: bringing the setup
+to your team as shared, PR-reviewed contracts, scaling it to Nx monorepos, what improving model
+generations mean for your instruction files, and a first-week todo list.
+
+Close the loop on your own project in [Lab 08b – Adoption and Outlook](labs/08b-adoption.html).
+
 ## Hands-on Labs
 
 The workshop labs are designed to be applied to your own Angular workspace, not just this
@@ -343,3 +383,22 @@ day so the sessions start with a working toolchain:
   for tasks, features, and app-sized work – and gate every step of it.
 - [Lab 07b – Autonomous Workflows](labs/07b-autonomous-workflows.html): run a goal-driven session, then a
   recurring loop or an orchestrated fan-out unattended, and review the accumulated diff.
+- [Lab 08a – Refactoring a Dusty Angular Component](labs/08a-refactoring.html): run the 30-minute
+  booking-summary exercise in this workspace, then use the `ng-refactor` skill on your own legacy
+  codebase; the workspace's `src/app/components/table/` feature is the advanced continuation.
+- [Lab 08b – Adoption and Outlook](labs/08b-adoption.html): close the workshop – hold your project against the
+  Lab 00 goal, write your adoption plan, and decide your model and budget strategy.
+
+Keep the [workshop cheat sheet](labs/cheat-sheet.html) at hand – one printable page with the
+five prompt parts, the two review passes, the workflow pyramid, the autonomy ladder, the
+7-step refactoring blueprint, and the first-week checklist.
+
+## Keeping the Material Fresh
+
+The agentic ecosystem moves faster than any workshop schedule, so give the material a freshness
+pass before each delivery: re-check the external tools and links the chapters cite (OpenClaw,
+Hermes Agent, SkillSpector, the companion apps), re-run the capability check behind `/goal` and
+`/loop` on the installed agents, and re-run [Lab 05a's validation loop](labs/05a-instructions.html#s3) on the newest
+model generation – [`08-REFACTORING-AND-ADOPTION.md`](08-REFACTORING-AND-ADOPTION.md#where-this-is-heading) explains how to evaluate instruction changes across models. The link and capability checks are bounded
+enough for a [recurring loop](07-WORKFLOWS.md#recurring-loops) to report on; judging what a
+newer model still needs stays a human pass.

@@ -97,7 +97,7 @@ change their own project, so they get the longest blocks.
   At the next delivery, change the exercise or guidance that the evidence identifies.
 - After one week, ask which convention, skill or feedback loop was adopted and what evidence supports it.
 
-The completed adoption sheet is the participant's take-home record.
+The completed [adoption sheet](labs/cases/adoption.md) is the participant's take-home record.
 
 ## Last static verification
 

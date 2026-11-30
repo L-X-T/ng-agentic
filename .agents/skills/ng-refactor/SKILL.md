@@ -57,6 +57,9 @@ These hold for **every** step. They are what separate a safe refactoring from "A
   refactors must not change behavior – only structure, names, and types.
 - **Plan first, then implement** (the interactive prompting level: the agent proposes, you confirm, then it acts): in Step 1
   produce a plan and ask clarifying questions _before_ touching code.
+- **Approved modernization scope is binding.** If the plan says to migrate inputs, outputs,
+  queries, lifecycle hooks, or OnPush, do not leave the old pattern behind and call the phase
+  complete. Fix forward, or stop and report the exact blocker.
 - **Git discipline.** Start from a clean working tree; checkpoint after each step. **Never**
   stage, commit, or push on the user's behalf – surface the diff and let them commit.
 
@@ -77,6 +80,14 @@ template `cyclomatic-complexity` rule), `explicit-function-return-type`, `sort-i
 `@typescript-eslint/no-explicit-any` is only **warn**-level in `eslint.config.js`, so lint stays
 green with `any` left in – treat remaining `any` as a manual check, not something the gauntlet
 catches. A step that is "done" but red is not done.
+
+## Choose the scope and dependency order
+
+For a timed session, agree one behavior-preserving change that can reach review. Use the small
+booking-summary exercise when the repository has it; the workshop's legacy table is its advanced continuation.
+Characterize behavior first. Bring boundary typing forward when modernization needs it.
+Classify derivation, user action and imperative synchronization before choosing computed, linkedSignal,
+an event handler, effect or a render callback. Reducing hook count or lines alone is not the gain.
 
 ## Workflow
 
@@ -123,15 +134,30 @@ move setup into field initializers / the `constructor`, use `takeUntilDestroyed(
 subscriptions, and reach for `effect()` / `afterNextRender()` / `afterEveryRender()` /
 `afterRenderEffect()` instead of `ngAfterViewInit` / `ngOnChanges`.
 
+- **Treat signal inputs and signal queries as paired with lifecycle work.** If `@Input()` fields
+  feed `ngOnChanges`, migrate the input and the reaction together. If `@ViewChild` or
+  `@ViewChildren` feeds `ngAfterViewInit` or imperative widget calls, migrate the query and the
+  render-hook/effect together. Do not revert the schematic and proceed unless the user explicitly
+  de-scopes that migration.
+
 Rely on the **default OnPush** (v22+: drop explicit `changeDetection:` settings). Zoneless is the v22 default too, but removing Zone.js remnants is a workspace-wide change: do it only when the user chose it as part of the task, never as a side effect of a component-scoped refactoring. Prefer `computed()` over manually-maintained derived state and
 signal-based binding (`input`/`output`/`model`); `SignalStore` only if you truly need it (gate and
 patterns in [ng-signal-store](../ng-signal-store/SKILL.md)), Signal Forms via
 [ng-forms](../ng-forms/SKILL.md).
 
+After each modernization checkpoint, search the approved scope for the pattern that checkpoint
+targeted. At the end of Step 4, run the full residual-pattern search: `@Input`, `@Output`,
+`@ViewChild`, `@ViewChildren`, `@ContentChild`, `@ContentChildren`, `@HostListener`,
+`@HostBinding`, constructor parameter injection, `ngOnInit`, `ngOnChanges`, `ngAfterViewInit`,
+`ngOnDestroy`, `*ngIf`, `*ngFor`, `*ngSwitch`, `ngClass`, `ngStyle`, and explicit
+`changeDetection` settings. Every remaining hit must be either migrated or recorded as an explicit,
+user-approved exception.
+
 Mapping table and rule-by-rule guidance: [references/modern-angular.md](references/modern-angular.md).
 
 _Done when_ the chosen migrations are applied (each gauntlet-green and checkpointed), no
-lifecycle hooks remain that signals/render hooks can replace, and the component carries no explicit `changeDetection` (default OnPush).
+lifecycle hooks remain that signals/render hooks can replace, the residual-pattern search has no
+unapproved hits, and the component carries no explicit `changeDetection` (default OnPush).
 
 ### 5. Type (Typisierung)
 

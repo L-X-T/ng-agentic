@@ -63,7 +63,7 @@ only a useful observation when you can say which configuration got it wrong.
 
 More effort is not automatically better. It costs time and tokens, and for mechanical work it buys
 nothing. Compare on your own tasks before you settle – chapter 8,
-Compare two configurations, shows how to
+[Compare two configurations](08-REFACTORING-AND-ADOPTION.md#compare-two-configurations), shows how to
 do that without fooling yourself.
 
 ## Subscription or API Prices
@@ -73,7 +73,7 @@ hesitates before asking for a second review. As soon as you pay API prices – i
 without a subscription – the cheaper tier becomes interesting: in the guide's own bench, Sonnet 5.5
 reached 94% of the Opus score for a fifth of the cost.
 
-Chapter 8, What it costs, covers the economics in depth,
+Chapter 8, [What it costs](08-REFACTORING-AND-ADOPTION.md#what-it-costs), covers the economics in depth,
 including spend caps for anything that runs unattended.
 
 ## Roles Stay, Versions Change
@@ -85,7 +85,7 @@ table has two stable columns and one that moves. When a new model arrives:
 2. Re-run a task you know well and compare the result against the previous configuration.
 3. Check whether your instructions still earn their place – a stronger model may no longer need a
    rule that the previous one did. Chapter 8,
-   Where this is heading, explains why
+   [Where this is heading](08-REFACTORING-AND-ADOPTION.md#where-this-is-heading), explains why
    instruction files shrink over time.
 
 ## Where the Routing Lives
