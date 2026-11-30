@@ -230,7 +230,7 @@ never as already-approved work. Three rules follow:
 - **The human in the loop commits – my default.** I personally like to stage and commit myself
   as the human in the loop; others validly let their agents work more autonomously – how much
   autonomy to grant is the topic of the workflow chapter right after this one
-  (`07-WORKFLOWS.md`, still to come).
+  ([`07-WORKFLOWS.md`](07-WORKFLOWS.md): human in the loop first, then autonomous).
 - **Review at each boundary.** For phased work, review and commit at each phase boundary, not
   one large commit at the end. Ten small reviewed diffs beat one thousand-line archaeology dig.
 - **No diff is too simple.** The five-minute change that "obviously works" is exactly the one

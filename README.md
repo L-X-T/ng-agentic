@@ -14,14 +14,15 @@ Start with [Lab 00](labs/00-getting-started.html), then follow the eight chapter
 build the stack, in the order of the [Guide to Agentic Engineering](https://agentic-software.io/agentic);
 the last three put it into practice.
 
-| #   | Chapter                                                  | Labs                                                           |
-| --- | -------------------------------------------------------- | -------------------------------------------------------------- |
-| 1   | [Model](01-MODEL.md)                                     | [01](labs/01-model.html)                                       |
-| 2   | [Harness](02-HARNESS.md)                                 | [02](labs/02-harness.html)                                     |
-| 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md)               | [03](labs/03-orchestrator-app.html)                            |
-| 4   | [Verification layer](04-VERIFICATION-LAYER.md)           | [04](labs/04-verification-layer.html)                          |
-| 5   | [Instructions and skills](05-INSTRUCTIONS-AND-SKILLS.md) | [05a](labs/05a-instructions.html), [05b](labs/05b-skills.html) |
-| 6   | [Prompt and review](06-PROMPT-AND-REVIEW.md)             | [06a](labs/06a-prompting.html), [06b](labs/06b-reviewing.html) |
+| #   | Chapter                                                  | Labs                                                                           |
+| --- | -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 1   | [Model](01-MODEL.md)                                     | [01](labs/01-model.html)                                                       |
+| 2   | [Harness](02-HARNESS.md)                                 | [02](labs/02-harness.html)                                                     |
+| 3   | [Orchestrator app](03-ORCHESTRATOR-APP.md)               | [03](labs/03-orchestrator-app.html)                                            |
+| 4   | [Verification layer](04-VERIFICATION-LAYER.md)           | [04](labs/04-verification-layer.html)                                          |
+| 5   | [Instructions and skills](05-INSTRUCTIONS-AND-SKILLS.md) | [05a](labs/05a-instructions.html), [05b](labs/05b-skills.html)                 |
+| 6   | [Prompt and review](06-PROMPT-AND-REVIEW.md)             | [06a](labs/06a-prompting.html), [06b](labs/06b-reviewing.html)                 |
+| 7   | [Workflows](07-WORKFLOWS.md)                             | [07a](labs/07a-hitl-workflows.html), [07b](labs/07b-autonomous-workflows.html) |
 
 [WORKSHOP.md](WORKSHOP.md) explains the chapter checkpoints and delivery record;
 [VERIFICATION.md](VERIFICATION.md) defines the checks used throughout.
@@ -287,6 +288,33 @@ by severity – verifying each one before touching the code.
 
 Review a real diff end-to-end in [Lab 06b – Reviewing](labs/06b-reviewing.html).
 
+## Workflows
+
+### Human-in-the-Loop Workflows
+
+Prompting opens the loop and reviewing closes it; workflows decide how much structure belongs
+between those bookends before an agent starts editing. The workflow pyramid in
+[`07-WORKFLOWS.md`](07-WORKFLOWS.md#part-1--human-in-the-loop-workflows) – illustrated in
+[`07-WORKFLOWS.png`](07-WORKFLOWS.png) – is the decision model: every level starts with a
+[prompt](06-PROMPT-AND-REVIEW.md#part-1--prompting--context) and optional grilling, then adds the right middle steps for the size of the
+work, and ends with [review](06-PROMPT-AND-REVIEW.md#part-2--reviewing) including the user commit or commits. The human stays
+in the loop throughout: every spec, plan, phase, and diff passes your review before the agent
+continues.
+
+Practice that decision in [Lab 07a – Human-in-the-Loop Workflows](labs/07a-hitl-workflows.html).
+
+### Autonomous Workflows
+
+The opposite mode is working **away from keyboard**:
+[`07-WORKFLOWS.md`](07-WORKFLOWS.md#part-2--autonomous-workflows) covers the autonomy ladder – goal-driven runs
+that iterate until a verifiable condition holds, recurring loops that babysit CI and PRs,
+orchestrators that fan work out to subagents, and always-on agents running 24/7 on a dedicated
+machine with systems like OpenClaw or Hermes. Autonomy is earned by verifiability: it needs a
+checkable definition of done, feedback signals inside the run, and guardrails – and the review
+invariant is only deferred, never waived.
+
+Climb the ladder in [Lab 07b – Autonomous Workflows](labs/07b-autonomous-workflows.html).
+
 ## Hands-on Labs
 
 The workshop labs are designed to be applied to your own Angular workspace, not just this
@@ -311,3 +339,7 @@ day so the sessions start with a working toolchain:
   an interactive prompt, and a grilling session, and learn when each level pays off.
 - [Lab 06b – Reviewing](labs/06b-reviewing.html): gate a real diff through the feedback loops, run
   an independent agent review, and act on the findings by severity.
+- [Lab 07a – Human-in-the-Loop Workflows](labs/07a-hitl-workflows.html): choose the right workflow
+  for tasks, features, and app-sized work – and gate every step of it.
+- [Lab 07b – Autonomous Workflows](labs/07b-autonomous-workflows.html): run a goal-driven session, then a
+  recurring loop or an orchestrated fan-out unattended, and review the accumulated diff.

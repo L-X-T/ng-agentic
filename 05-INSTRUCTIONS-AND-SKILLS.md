@@ -77,7 +77,9 @@ issue to a merged pull request:
   one standing thread until they are merged: it rebases on a conflict, prepares fixes for failed
   checks and drafts the replies to reviewer comments.
 
-Chapter 7 explains how much of such a procedure may run without you.
+[![How the three workflow skills hand over to each other – and where you decide](https://agentic-software.io/assets/guide/workflow-skills.png)](https://agentic-software.io/agentic#agent-instructions-and-workflows)
+
+[Chapter 7](07-WORKFLOWS.md) explains how much of such a procedure may run without you.
 
 Work through [Lab 05b – Agent Skills](labs/05b-skills.html) to try a few skills on your own project
 and author one custom skill.

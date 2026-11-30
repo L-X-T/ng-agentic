@@ -92,7 +92,7 @@ There is no cross-vendor ignore standard yet, so configure each tool deliberatel
 Neither mechanism is a complete security boundary. Verify the configured behavior with a harmless
 fixture, keep real secrets outside the checkout, use sandboxing for filesystem isolation, and prefer
 short-lived, scoped credentials. Before an agent runs unattended, tighten further – chapter 7,
-Hardening the harness, covers permissions, deny rules, prompt
+[Hardening the harness](07-WORKFLOWS.md#hardening-the-harness), covers permissions, deny rules, prompt
 injection and vetting MCP servers.
 
 ## Using This in the Workshop

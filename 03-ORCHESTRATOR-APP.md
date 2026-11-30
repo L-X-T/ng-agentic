@@ -42,7 +42,7 @@ directory on its own branch, backed by the same repository.
 
 [`CODING_STANDARDS.md`](CODING_STANDARDS.md), section "Tooling", holds the rules of this workspace: a
 worktree next to the repository instead of a second clone, its own `node_modules`, never a symlink to
-the main one. Chapter 7, Parallelizing with Git worktrees,
+the main one. Chapter 7, [Parallelizing with Git worktrees](07-WORKFLOWS.md#parallelizing-with-git-worktrees),
 covers how finished work comes back – one result at a time, each through review.
 
 ## Choosing an App
